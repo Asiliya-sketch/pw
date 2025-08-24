@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "{{id ? '编辑日记' : '新增日记'}}",
+  "usingComponents": {}
+}

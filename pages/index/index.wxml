@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="search-bar" bindtap="goToSearch">
+    <icon type="search" size="20"/>
+    <text>搜索记录</text>
+  </view>
+  
+  <view class="modules">
+    <view class="module diary" bindtap="goToDiary">
+      <image src="/images/diary.png"></image>
+      <text>日记</text>
+    </view>
+    
+    <view class="module notebook" bindtap="goToNotebook">
+      <image src="/images/notebook.png"></image>
+      <text>记事本</text>
+    </view>
+    
+    <view class="module memo" bindtap="goToMemo">
+      <image src="/images/memo.png"></image>
+      <text>备忘录</text>
+    </view>
+  </view>
+</view>

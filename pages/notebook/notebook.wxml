@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="header">
+    <image class="icon" src="/images/notebook.png"></image>
+    <text class="title">记事本</text>
+  </view>
+  
+  <view wx:if="{{notebookList.length > 0}}" class="list">
+    <view 
+      wx:for="{{notebookList}}" 
+      wx:key="id" 
+      class="item"
+      bindtap="viewDetail"
+      data-id="{{item.id}}"
+      data-index="{{index}}"
+    >
+      <view class="item-header">
+        <text class="item-title">{{item.title || '无标题'}}</text>
+        <view class="actions">
+          <icon type="edit" size="20" color="#619b8a" bindtap="editItem" data-id="{{item.id}}" catchtap="stopPropagation" />
+          <icon type="delete" size="20" color="#e07a5f" bindtap="deleteItem" data-id="{{item.id}}" catchtap="stopPropagation" />
+        </view>
+      </view>
+      <text class="item-content">{{item.content || '无内容'}}</text>
+      <text class="item-time">{{item.time || ''}}</text>
+    </view>
+  </view>
+  
+  <view wx:else class="empty">
+    <image src="/images/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">暂无记事本记录</text>
+    <text class="empty-tip">点击下方 + 号添加第一条记录</text>
+  </view>
+  
+  <view class="add-btn" bindtap="addItem">
+    <icon type="add" size="40" color="#ffffff" />
+  </view>
+</view>

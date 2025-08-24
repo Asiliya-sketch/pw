@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="card">
+    <view class="form-group">
+      <text class="label">标题</text>
+      <input 
+        placeholder="请输入标题" 
+        value="{{title}}" 
+        class="input {{isViewMode ? 'disabled' : ''}}"
+        bindinput="onTitleInput"
+        maxlength="50"
+        disabled="{{isViewMode}}"
+        placeholder-class="placeholder"
+      />
+    </view>
+    
+    <view class="form-group">
+      <text class="label">内容</text>
+      <textarea 
+        placeholder="请输入内容..." 
+        value="{{content}}" 
+        class="textarea {{isViewMode ? 'disabled' : ''}}"
+        placeholder-class="placeholder"
+        bindinput="onContentInput"
+        disabled="{{isViewMode}}"
+      ></textarea>
+    </view>
+    
+    <view class="info-row">
+      <text class="info-label">创建时间：</text>
+      <text class="info-value">{{createdTime}}</text>
+    </view>
+    
+    <view class="info-row" wx:if="{{updatedTime && updatedTime !== createdTime}}">
+      <text class="info-label">更新时间：</text>
+      <text class="info-value">{{updatedTime}}</text>
+    </view>
+    
+    <button 
+      type="primary" 
+      class="save-btn" 
+      bindtap="handleSave" 
+      disabled="{{isSaving}}"
+      wx:if="{{!isViewMode}}"
+    >
+      {{id ? '保存更改' : '添加记录'}}
+    </button>
+    
+    <button 
+      type="default" 
+      class="back-btn" 
+      bindtap="goBack"
+      wx:else
+    >
+      返回列表
+    </button>
+  </view>
+  
+  <view class="saving" wx:if="{{isSaving}}">
+    <image src="/images/loading.gif" class="loading"></image>
+    <text>保存中...</text>
+  </view>
+</view>

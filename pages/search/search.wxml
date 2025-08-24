@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="search-bar">
+    <input placeholder="输入关键字" bindinput="onInput"/>
+    <icon type="search" size="20"/>
+  </view>
+  
+  <view class="result-list">
+    <block wx:for="{{searchResults}}" wx:key="id">
+      <view class="result-item {{item.type}}">
+        <text class="type">{{item.type === 'diary' ? '日记' : item.type === 'notebook' ? '记事本' : '备忘录'}}</text>
+        <text class="title">{{item.title}}</text>
+        <text class="content">{{item.content}}</text>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">标题</text>
+    <input 
+      placeholder="请输入标题" 
+      value="{{title}}" 
+      bindinput="onTitleChange"
+      maxlength="20"
+      class="input"
+    />
+  </view>
+  
+  <view class="form-item">
+    <text class="label">内容</text>
+    <textarea 
+      placeholder="请输入内容" 
+      value="{{content}}" 
+      bindinput="onContentChange"
+      class="textarea"
+    />
+  </view>
+  
+  <view class="form-item" wx:if="{{id}}">
+    <text class="label">创建时间</text>
+    <text class="time">{{time}}</text>
+  </view>
+  
+  <button 
+    type="primary" 
+    bindtap="handleSubmit" 
+    class="submit-btn"
+  >
+    {{id ? '保存修改' : '添加日记'}}
+  </button>
+</view>

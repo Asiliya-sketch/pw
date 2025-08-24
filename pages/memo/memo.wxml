@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="header">
+    <image class="icon" src="/images/memo.png"></image>
+    <text class="title">备忘录</text>
+    <view class="search-icon" bindtap="goToSearch">
+      <icon type="search" size="20" color="#ffffff"></icon>
+    </view>
+  </view>
+  
+  <view wx:if="{{memoList.length > 0}}" class="list">
+    <view 
+      wx:for="{{memoList}}" 
+      wx:key="id" 
+      class="item"
+      bindtap="viewDetail"
+      data-id="{{item.id}}"
+      data-index="{{index}}"
+    >
+      <view class="item-header">
+        <view class="priority priority-{{item.priority || 'normal'}}"></view>
+        <text class="item-title">{{item.title || '无标题'}}</text>
+        <view class="actions">
+          <icon type="edit" size="20" color="#3d7ea6" bindtap="editItem" data-id="{{item.id}}" catchtap="stopPropagation" />
+          <icon type="delete" size="20" color="#e06358" bindtap="deleteItem" data-id="{{item.id}}" catchtap="stopPropagation" />
+        </view>
+      </view>
+      <text class="item-content">{{item.content || '无内容'}}</text>
+      
+      <view class="item-footer">
+        <text class="deadline" wx:if="{{item.deadline}}">
+          <icon type="info" size="16"></icon>
+          截止：{{item.deadline}}
+        </text>
+        <text class="item-time">{{item.time || ''}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:else class="empty">
+    <image src="/images/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">暂无备忘录</text>
+    <text class="empty-tip">点击下方 + 号添加第一条备忘</text>
+  </view>
+  
+  <view class="add-btn" bindtap="addItem">
+    <icon type="add" size="40" color="#ffffff" />
+  </view>
+</view>

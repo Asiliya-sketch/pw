@@ -1,0 +1,17 @@
+<view class="container">
+  <view wx:for="{{diaryList}}" wx:key="id" class="diary-item">
+    <view class="diary-header">
+      <text class="title">{{item.title}}</text>
+      <view class="actions">
+        <icon type="edit" size="20" bindtap="editDiary" data-id="{{item.id}}"/>
+        <icon type="delete" size="20" bindtap="deleteDiary" data-id="{{item.id}}"/>
+      </view>
+    </view>
+    <text class="content">{{item.content}}</text>
+    <text class="time">{{item.time}}</text>
+  </view>
+  
+  <view class="add-btn" bindtap="addDiary">
+    <icon type="add" size="40" color="#ffffff"/>
+  </view>
+</view>

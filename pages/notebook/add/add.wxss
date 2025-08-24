@@ -1,0 +1,117 @@
+.container {
+  padding: 30rpx;
+  background-color: #fafafa;
+  min-height: 100vh;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+
+.form-group {
+  margin-bottom: 40rpx;
+}
+
+.label {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 18rpx;
+  color: #333;
+}
+
+.input, .textarea {
+  border: 2rpx solid #e9e9e9;
+  border-radius: 12rpx;
+  padding: 20rpx 25rpx;
+  font-size: 30rpx;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+  background: #fff;
+}
+
+.input:focus, .textarea:focus {
+  border-color: #06D6A0;
+}
+
+.disabled {
+  background-color: #f8f8f8;
+}
+
+.textarea {
+  height: 300rpx;
+}
+
+.placeholder {
+  color: #bbb;
+}
+
+.info-row {
+  display: flex;
+  margin-top: 25rpx;
+  font-size: 26rpx;
+}
+
+.info-label {
+  color: #777;
+  width: 140rpx;
+}
+
+.info-value {
+  color: #555;
+  flex: 1;
+}
+
+.save-btn {
+  margin-top: 50rpx;
+  background-color: #06D6A0;
+  border-radius: 50rpx;
+  color: #fff;
+  height: 90rpx;
+  line-height: 90rpx;
+  font-size: 32rpx;
+}
+
+.save-btn[disabled] {
+  background-color: #a0e9d9;
+}
+
+.back-btn {
+  margin-top: 50rpx;
+  border-radius: 50rpx;
+  color: #06D6A0;
+  border: 2rpx solid #06D6A0;
+  background: transparent;
+  height: 90rpx;
+  line-height: 90rpx;
+  font-size: 32rpx;
+}
+
+.saving {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.saving text {
+  font-size: 30rpx;
+  color: #666;
+  margin-top: 20rpx;
+}
+
+.loading {
+  width: 80rpx;
+  height: 80rpx;
+}
